@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-module fsm2(input logic clk, areset, j,k
+module fsm2(input logic clk, areset, j,k,
             output logic out
     );
     
@@ -16,7 +16,7 @@ module fsm2(input logic clk, areset, j,k
     //combinational logic controls state transitions
     
     always_comb begin
-        present_state = next_state;//cant remember the reason please remind me
+       next_state = present_state;//cant remember the reason please remind me
         
         case (present_state)
              off: if (j) next_state = on;
