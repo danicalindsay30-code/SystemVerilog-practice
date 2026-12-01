@@ -18,22 +18,19 @@ module synch_fifo#(parameter WIDTH= 8,
     assign full =(wr_ptr[AW-1:0] == rd_ptr[AW-1:0]) && (wr_ptr[AW] != rd_ptr[AW]);
     
     //sequential logic 
-    always_ff @(posedge clk) begin 
-       if  (rst) begin 
-            wr_ptr <= 0;
-            rd_ptr <=0;
-            for (int i =0 ; i<DEPTH; i++)
-                 mem[i] <= '0;
-            end 
-       else begin 
-            if (wr_en && !full) begin
-               mem[wr_ptr[AW-1:0]] <= din;
-               wr_ptr <= wr_ptr + 1'b1;
-            end
-            if (rd_en && !empty) begin 
-                 dout <= mem[rd_ptr[AW-1:0]];
-                 rd_ptr <= rd_ptr + 1'b1 ;
-            end 
-       end 
+   always_ff @(posedge clk) begin
+    if (rst) begin
+        wr_ptr <= '0;
+        rd_ptr <= '0;
+    end else begin
+        if (wr_en && !full) begin
+            mem[wr_ptr[AW-1:0]] <= din;
+            wr_ptr <= wr_ptr + 1'b1;
+        end
+        if (rd_en && !empty) begin
+            dout   <= mem[rd_ptr[AW-1:0]];
+            rd_ptr <= rd_ptr + 1'b1;
+        end
     end
+end
 endmodule
